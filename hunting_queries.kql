@@ -1,0 +1,45 @@
+// Phishing scoping queries (Microsoft Defender XDR advanced hunting / Sentinel)
+// Use in your lab tenant if it has Defender for Office 365 email data; otherwise
+// study them and be ready to explain the logic. Replace values in angle brackets.
+
+// 1) Who else got it? Scope by sender domain and subject over 7 days
+EmailEvents
+| where Timestamp > ago(7d)
+| where SenderFromDomain =~ "<kestre1semi.example>" or Subject has "Password Expiration"
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderFromDomain,
+          Subject, DeliveryAction, DeliveryLocation, ThreatTypes, NetworkMessageId
+| order by Timestamp desc
+
+// 2) Same phishing URL domain in any other message
+EmailUrlInfo
+| where Timestamp > ago(7d)
+| where UrlDomain has "<login-verify.example>"
+| join kind=inner (EmailEvents | project NetworkMessageId, RecipientEmailAddress, Subject) on NetworkMessageId
+| project Timestamp, RecipientEmailAddress, Subject, Url
+
+// 3) Did anyone click it? (Safe Links click telemetry)
+UrlClickEvents
+| where Timestamp > ago(7d)
+| where Url has "<login-verify.example>"
+| project Timestamp, AccountUpn, Url, ActionType, IsClickedThrough, IPAddress
+
+// 4) Attachment hash anywhere else in mail
+EmailAttachmentInfo
+| where Timestamp > ago(30d)
+| where SHA256 == "<sha256 from phish_triage.py>"
+| project Timestamp, RecipientEmailAddress, FileName, FileType, SenderFromAddress
+
+// 5) If someone clicked: check that user's sign-ins after the click (Entra ID)
+SigninLogs
+| where TimeGenerated > ago(2d)
+| where UserPrincipalName =~ "<user@domain>"
+| project TimeGenerated, IPAddress, Location, AppDisplayName, ResultType,
+          ConditionalAccessStatus, AuthenticationRequirement, UserAgent
+| order by TimeGenerated desc
+
+// 6) Post-compromise persistence: new inbox rules (forwarding/deleting)
+CloudAppEvents
+| where Timestamp > ago(2d)
+| where ActionType in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| where AccountDisplayName has "<user>"
+| project Timestamp, AccountDisplayName, ActionType, IPAddress, RawEventData
