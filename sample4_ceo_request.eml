@@ -1,0 +1,28 @@
+Return-Path: <ceo.office.kestrel@freemail.example>
+Received: from mail.kestrelsemi.example (mail.kestrelsemi.example [198.51.100.10])
+	by mx1.kestrelsemi.example with ESMTPS id 3Hj7kL; Thu, 10 Dec 2026 07:51:12 -0600
+Received: from mta12.freemail.example (mta12.freemail.example [192.0.2.140])
+	by mail.kestrelsemi.example with ESMTP id 8Wd2fG; Thu, 10 Dec 2026 07:51:10 -0600
+Authentication-Results: mx1.kestrelsemi.example;
+	spf=pass (sender IP is 192.0.2.140) smtp.mailfrom=freemail.example;
+	dkim=pass header.d=freemail.example;
+	dmarc=pass action=none header.from=freemail.example
+From: "Dana Whitfield (CEO)" <ceo.office.kestrel@freemail.example>
+Reply-To: dana.whitfield.private@freemail.example
+To: mreyes@kestrelsemi.example
+Subject: Quick favor - are you at your desk?
+Date: Thu, 10 Dec 2026 07:50:58 -0600
+Message-ID: <CAF8x2Lp7Q@mta12.freemail.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Marco,
+
+I'm stuck in board meetings all morning and need you to handle something confidential for me.
+I need 6 gift cards ($500 each) for a client appreciation surprise. Please purchase them, scratch
+the backs, and send me photos of the codes by 11am. Don't mention this to anyone yet.
+
+I'll make sure you get reimbursed today.
+
+Dana
+Sent from my iPhone

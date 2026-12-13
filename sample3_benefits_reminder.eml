@@ -1,0 +1,25 @@
+Return-Path: <bounces+48120@em.kestrelsemi.example>
+Received: from mail.kestrelsemi.example (mail.kestrelsemi.example [198.51.100.10])
+	by mx1.kestrelsemi.example with ESMTPS id 1Pq9rT; Wed, 9 Dec 2026 09:02:44 -0600
+Received: from o1.em.kestrelsemi.example (o1.em.kestrelsemi.example [198.51.100.200])
+	by mail.kestrelsemi.example with ESMTP id 6Vb3nM; Wed, 9 Dec 2026 09:02:42 -0600
+Authentication-Results: mx1.kestrelsemi.example;
+	spf=pass (sender IP is 198.51.100.200) smtp.mailfrom=em.kestrelsemi.example;
+	dkim=pass header.d=kestrelsemi.example;
+	dmarc=pass action=none header.from=kestrelsemi.example
+From: "Kestrel People Team" <people@kestrelsemi.example>
+Reply-To: people@kestrelsemi.example
+To: jlopez@kestrelsemi.example
+Subject: Reminder: Benefits enrollment closes December 18
+Date: Wed, 9 Dec 2026 09:02:30 -0600
+Message-ID: <0100018c.48120@em.kestrelsemi.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body style="font-family:Arial">
+<p>Hi Jordan,</p>
+<p>Your annual benefits enrollment window is open through December 18. Review your elections in the HR portal:</p>
+<p><a href="https://hr.kestrelsemi.example/benefits/enroll">https://hr.kestrelsemi.example/benefits/enroll</a></p>
+<p>Questions? Reply to this email or call HR at ext. 4410.</p>
+<p>Kestrel Semiconductor People Team</p>
+</body></html>
